@@ -32,22 +32,28 @@ export default function ProfileSettings() {
     e.preventDefault();
     setLoading(true);
     setMessage('');
-  
+
     try {
-      // Update profile (displayName, avatarUrl)
-      if (formData.displayName !== userProfile?.displayName || formData.avatarUrl !== userProfile?.avatarUrl) {
-        await updateProfile({
+      const hasProfileChanged =
+        formData.displayName !== userProfile?.displayName ||
+        formData.avatarUrl !== userProfile?.avatarUrl;
+      const hasPrefsChanged = formData.language !== preferences.language;
+
+      if (hasProfileChanged || hasPrefsChanged) {
+        const profileUpdate = {
           displayName: formData.displayName,
           avatarUrl: formData.avatarUrl,
-        });
+          preferences: {
+            ...preferences,
+            language: formData.language,
+          },
+        };
+        await updateProfile(profileUpdate);
+        setMessage('Settings saved successfully!');
+      } else {
+        setMessage('No changes to save.');
       }
-  
-      // Update preferences (only language remains)
-      await updatePreferences({
-        language: formData.language,
-      });
-  
-      setMessage('Settings saved successfully!');
+
       setTimeout(() => setMessage(''), 3000);
     } catch (error: any) {
       setMessage('Error saving settings: ' + error.message);
