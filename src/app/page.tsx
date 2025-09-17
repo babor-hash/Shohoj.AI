@@ -5,6 +5,7 @@ import { useState } from "react";
 import ProtectedRoute from "./components/ProtectedRoute";
 import EmailVerification from "./components/EmailVerification";
 import { useAuth } from "./context/AuthContext";
+import { useUserProfile } from "./context/UserProfileContext";
 import APIKeyManager from './components/APIKeyManager';
 import ProfileSettings from './components/ProfileSettings'; 
 import { useTheme } from './hooks/useTheme';
@@ -12,6 +13,7 @@ import Link from "next/link";
 
 export default function Page() {
   const { currentUser, logout } = useAuth();
+  const { userProfile } = useUserProfile();
   const { isDarkMode, toggleTheme } = useTheme();
   const [prompt, setPrompt] = useState("");
   const [results, setResults] = useState<any[]>([
@@ -79,14 +81,14 @@ export default function Page() {
             🤖 Shohoj AI — Multi-Model Answers
           </h1>
           <div className="flex items-center space-x-4">
-            <span className="text-sm">
-              Welcome, {currentUser?.email}
-              {currentUser?.emailVerified && (
-                <span className="ml-2 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">
-                  Verified ✓
-                </span>
-              )}
-            </span>
+          <span className="text-sm">
+  Welcome, {userProfile?.displayName || currentUser?.email}
+  {currentUser?.emailVerified && (
+    <span className="ml-2 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">
+      Verified ✓
+    </span>
+  )}
+</span>
             <Link href="/pricing" className="px-3 py-1 bg-blue-600 rounded hover:bg-blue-700 text-sm text-white">
               Pricing / Subscribe
             </Link>

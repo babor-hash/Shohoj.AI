@@ -147,7 +147,14 @@ export const recordUsage = async (
   
   // Check if we need to reset monthly usage
   const userProfile = await getUserProfile(userId);
-  const currentStats = userProfile?.usageStats || getDefaultUsageStats();
+
+  // If profile doesn't exist, we cannot update it.
+  if (!userProfile) {
+    console.warn(`Cannot record usage: User profile for ${userId} does not exist.`);
+    return;
+  }
+
+  const currentStats = userProfile.usageStats || getDefaultUsageStats();
   
   let updates: any = {
     'usageStats.totalRequests': increment(1),
