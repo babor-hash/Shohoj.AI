@@ -1,0 +1,59 @@
+.
+├── eslint.config.mjs
+├── firebase.json
+├── firestore.indexes.json
+├── firestore.rules
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── public
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── README.md
+├── src
+│   ├── app
+│   │   ├── api
+│   │   │   ├── create-payment
+│   │   │   └── route.ts
+│   │   ├── auth
+│   │   │   └── page.tsx
+│   │   ├── components
+│   │   │   ├── APIKeyManager.tsx
+│   │   │   ├── EmailVerification.tsx
+│   │   │   ├── ProfileSettings.tsx
+│   │   │   └── ProtectedRoute.tsx
+│   │   ├── context
+│   │   │   ├── AuthContext.tsx
+│   │   │   └── UserProfileContext.tsx
+│   │   ├── fail
+│   │   │   └── page.tsx
+│   │   ├── favicon.ico
+│   │   ├── forgot-password
+│   │   │   └── page.tsx
+│   │   ├── globals.css
+│   │   ├── hooks
+│   │   │   └── useTheme.ts
+│   │   ├── layout.tsx
+│   │   ├── lib
+│   │   │   ├── firebase.ts
+│   │   │   └── firestore.ts
+│   │   ├── page.tsx
+│   │   ├── pricing
+│   │   │   └── page.tsx
+│   │   ├── reset-password
+│   │   │   └── page.tsx
+│   │   ├── success
+│   │   │   └── page.tsx
+│   │   └── verify
+│   │       └── page.tsx
+│   └── types
+│       └── firestore.d.ts
+├── structure.txt
+└── tsconfig.json
+
+18 directories, 39 files
